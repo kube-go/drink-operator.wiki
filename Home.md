@@ -114,3 +114,30 @@ milk-tea    2s
 
 ░▒▓    ~/gi/k/drink-operator  on   main ⇡5 !1       
 ```
+
+## Add another api, update spec, install crd, create resource
+
+```
+░▒▓    ~/gi/k/drink-operator  on   main ⇡2  make install                                                                               ✔  3.9.5   1.16.4   2.7.3   at kind-pai/crd ⎈  at 07:59:49  ▓▒░
+/Users/jayapriyapai/github.com/kube-go/drink-operator/bin/controller-gen "crd:trivialVersions=true,preserveUnknownFields=false" rbac:roleName=manager-role webhook paths="./..." output:crd:artifacts:config=config/crd/bases
+/Users/jayapriyapai/github.com/kube-go/drink-operator/bin/kustomize build config/crd | kubectl apply -f -
+customresourcedefinition.apiextensions.k8s.io/coffees.hotdrink.slashpai.github.io created
+customresourcedefinition.apiextensions.k8s.io/teas.hotdrink.slashpai.github.io configured
+
+░▒▓    ~/gi/k/drink-operator  on   main ⇡2 !1 ?1  git diff                                                                             ✔  3.9.5   1.16.4   2.7.3   at kind-pai/crd ⎈  at 07:59:57  ▓▒░
+
+░▒▓    ~/gi/k/drink-operator  on   main ⇡2 !1 ?1  git push origin main                                                    ✔  took 43s   3.9.5   1.16.4   2.7.3   at kind-pai/crd ⎈  at 08:00:43  ▓▒░
+
+░▒▓    ~/gi/k/drink-operator  on   main ⇡2 !2 ?1  kubectl apply -f config/samples/hotdrink_v1alpha1_coffee.yaml                    INT ✘  3.9.5   1.16.4   2.7.3   at kind-pai/crd ⎈  at 08:07:41  ▓▒░
+coffee.hotdrink.slashpai.github.io/mocha created
+coffee.hotdrink.slashpai.github.io/espresso created
+coffee.hotdrink.slashpai.github.io/cappucino created
+
+░▒▓    ~/gi/k/drink-operator  on   main ⇡2 !2 ?1  k get coffee                                                                         ✔  3.9.5   1.16.4   2.7.3   at kind-pai/crd ⎈  at 08:07:50  ▓▒░
+NAME        AGE
+cappucino   7s
+espresso    7s
+mocha       7s
+
+░▒▓    ~/gi/k/drink-operator  on   main ⇡2 !2 ?1   
+```
